@@ -24,9 +24,12 @@ jobs:
 
       - name: Prepare Android SDK and build-tools
         run: |
-          mkdir -p $HOME/.buildozer/android/platform/android-sdk
-          cp -r /usr/local/lib/android/sdk/cmdline-tools $HOME/.buildozer/android/platform/android-sdk/
-          yes | $HOME/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          SDK_DIR=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p $SDK_DIR
+          cp -r /usr/local/lib/android/sdk/cmdline-tools $SDK_DIR/
+          ln -s $SDK_DIR/cmdline-tools/latest $SDK_DIR/tools
+          yes | $SDK_DIR/tools/bin/sdkmanager --sdk_root=$SDK_DIR --licenses
+          yes | $SDK_DIR/tools/bin/sdkmanager --sdk_root=$SDK_DIR "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
       - name: Build APK
         run: |
