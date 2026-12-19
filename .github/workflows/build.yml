@@ -22,11 +22,6 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36
 
-      - name: Pre-install Android build-tools
-        run: |
-          mkdir -p ~/.buildozer/android/platform
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;33.0.2" "platforms;android-33" "platform-tools"
-
       - name: Build APK
         run: |
           yes | buildozer -v android debug
