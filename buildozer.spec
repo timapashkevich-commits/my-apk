@@ -6,13 +6,19 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
 
-# Если используете дополнительные библиотеки (например, requests или pillow), допишите их сюда через запятую
 requirements = python3,kivy
 
 orientation = portrait
 fullscreen = 0
 android.archs = arm64-v8a, armeabi-v7a
 android.allow_backup = True
+
+# Фиксируем стабильные версии инструментов Android
+android.api = 33
+android.minapi = 21
+android.ndk = 25b
+android.build_tools = 33.0.2
+android.accept_sdk_license = True
 
 [buildozer]
 log_level = 2
