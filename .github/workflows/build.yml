@@ -20,7 +20,8 @@ jobs:
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip
-          pip install buildozer cython==0.29.36
+          pip install git+https://github.com
+          pip install cython==0.29.36
 
       - name: Prepare Android SDK and build-tools
         run: |
