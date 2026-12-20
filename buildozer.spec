@@ -10,7 +10,7 @@ requirements = hostpython3==3.11.9,python3==3.11.9,kivy==2.3.0
 
 orientation = portrait
 fullscreen = 0
-android.archs = arm64-v8a, armeabi-v7a
+android.archs = arm64-v8a
 android.allow_backup = True
 
 android.api = 33
@@ -18,7 +18,6 @@ android.minapi = 21
 android.ndk = 25b
 android.build_tools_version = 33.0.2
 android.accept_sdk_license = True
-p4a.branch = develop
 
 [buildozer]
 log_level = 2
