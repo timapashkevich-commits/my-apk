@@ -10,7 +10,14 @@ jobs:
 
       - name: Build APK with official Kivy Buildozer image
         run: |
-          docker run --rm --entrypoint sh -e HOME=/home/user -v "${{ github.workspace }}:/home/user/hostcwd" kivy/buildozer:latest -c "yes | buildozer -v android debug"
+          docker run --rm --entrypoint sh -e HOME=/home/user -v "${{ github.workspace }}:/home/user/hostcwd" kivy/buildozer:latest -c '
+            apt-get update && apt-get install -y aidl
+            SDK_ROOT=/home/user/.buildozer/android/platform/android-sdk
+            SDKMANAGER=$(find "$SDK_ROOT" -name "sdkmanager" | head -n 1)
+            yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses
+            yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" "build-tools;33.0.2" "platforms;android-33" "platform-tools"
+            yes | buildozer -v android debug
+          '
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
