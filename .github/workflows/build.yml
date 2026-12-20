@@ -10,8 +10,7 @@ jobs:
 
       - name: Build APK with official Kivy Buildozer image
         run: |
-          chmod -R 777 "${{ github.workspace }}"
-          docker run --rm --user 1000:1000 --entrypoint sh -v "${{ github.workspace }}:/home/user/hostcwd" kivy/buildozer:latest -c "yes | buildozer -v android debug"
+          docker run --rm --entrypoint sh -e HOME=/home/user -v "${{ github.workspace }}:/home/user/hostcwd" kivy/buildozer:latest -c "yes | buildozer -v android debug"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
