@@ -497,6 +497,8 @@ class BattleScreen(Screen):
             if eff == "spawn" and st.get("spawn") in CARDS:
                 sp = CARDS[st["spawn"]]
                 for i in range(sp.get("cnt", 1)):
+                    self.units.append(self.make_ent(nx + (i - 1) * 0.025, ny, team, sp, lvl))
+            return
         if st["cat"] == "bld":
             self.units.append(self.make_ent(nx, ny, team, st, lvl, False, False, True))
             return
